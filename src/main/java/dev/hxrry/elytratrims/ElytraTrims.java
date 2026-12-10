@@ -24,7 +24,6 @@ public final class ElytraTrims extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        //NBT API 2.15.7 *does* support 26.2 functionally, have tested
         saveDefaultConfig();
         settings = new Settings(this);
 

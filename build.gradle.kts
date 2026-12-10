@@ -17,7 +17,7 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-    compileOnly("de.tr7zw:item-nbt-api-plugin:2.16.1")
+    compileOnly("de.tr7zw:item-nbt-api-plugin:2.16.2")
 }
 
 tasks {
