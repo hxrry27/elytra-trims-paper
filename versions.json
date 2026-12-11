@@ -1,0 +1,11 @@
+{
+  "$schema": "https://stonecutter.kikugie.dev/settings-schema/latest.json",
+  "vcs": "26.4",
+  "versions": [
+    "1.21.11",
+    "26.1",
+    "26.2",
+    "26.3",
+    "26.4"
+  ]
+}

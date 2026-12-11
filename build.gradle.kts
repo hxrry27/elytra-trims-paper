@@ -3,10 +3,10 @@ plugins {
 }
 
 group = "dev.hxrry"
-version = "1.2.0"
+version = "${sc.properties["mod.version"]}+${sc.properties["deps.minecraft"]}"
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(sc.properties.getAs<Int>("deps.java")))
 }
 
 repositories {
@@ -16,15 +16,23 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-    compileOnly("de.tr7zw:item-nbt-api-plugin:2.16.2")
+    compileOnly("io.papermc.paper:paper-api:${sc.properties["deps.paper"]}")
+    compileOnly("de.tr7zw:item-nbt-api-plugin:${sc.properties["deps.nbtapi"]}")
 }
 
 tasks {
     processResources {
-        filesMatching("paper-plugin.yml") {
-            expand("version" to project.version)
+        val props = mapOf(
+            "version" to project.version.toString(),
+            "minecraft" to sc.current.version,
+            "data_format" to sc.properties["pack.data_format"],
+        )
+        inputs.properties(props)
+
+        filesMatching(listOf("paper-plugin.yml", "datapack/pack.mcmeta")) {
+            expand(props)
         }
+        if (sc.current.parsed < "26.1") exclude("datapack/data/minecraft/recipe/elytra_dyed.json")
     }
 
     jar {

@@ -1,5 +1,5 @@
 /.gradle
 /.vscode
-/bin
+bin/
 /gradle
-/build
+build/

@@ -2,6 +2,7 @@ package dev.hxrry.elytratrims.listeners;
 
 import dev.hxrry.elytratrims.ElytraTrims;
 import dev.hxrry.elytratrims.component.ElytraData;
+//~ if >=26.1 'com.destroystokyo.paper.MaterialTags' -> 'org.bukkit.Tag'
 import org.bukkit.Tag;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -30,6 +31,7 @@ public class DyeListener implements Listener {
 
         boolean dyed = false;
         for (ItemStack item : inv.getMatrix()) {
+            //~ if >=26.1 'MaterialTags.DYES' -> 'Tag.ITEMS_DYES'
             if (item != null && Tag.ITEMS_DYES.isTagged(item.getType())) {
                 dyed = true;
                 break;
