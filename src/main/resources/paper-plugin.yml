@@ -1,4 +1,5 @@
-name: ElytraTrims
+name: elytratrims
+prefix: elytra trims
 version: '${version}'
 main: dev.hxrry.elytratrims.ElytraTrims
 bootstrapper: dev.hxrry.elytratrims.ElytraTrimsBootstrap
@@ -36,5 +37,5 @@ permissions:
     description: Wash elytras in cauldron to remove effects
     default: true
   elytratrims.admin:
-    description: Admin commands for ElytraTrims
+    description: Admin commands for elytra trims
     default: op

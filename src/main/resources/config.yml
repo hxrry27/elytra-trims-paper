@@ -1,4 +1,4 @@
-# ElytraTrims Configuration
+# elytra trims configuration
 
 # Elytra trims and dyeing are the *vanilla* recipes, unlocked by putting the elytra into
 # #minecraft:trimmable_armor and a crafting_dye recipe
@@ -7,7 +7,7 @@
 # out of its own jar. The same pack defines elytratrims:decoratable,
 # which the client mod needs for its smithing table wing preview and slot hints.
 
-# To turn it off, disable the pack itself: /datapack disable "file/elytratrims"
+# To turn it off, disable the pack itself: /datapack disable "elytratrims/elytratrims"
 
 # feature toggles - disable any feature entirely
 features:
@@ -39,4 +39,4 @@ messages:
   effect-applied: "<green>Effect applied to your elytra!"
   effect-removed: "<green>Effect removed from your elytra."
   not-elytra: "<red>You must be holding an elytra."
-  reload: "<green>ElytraTrims config reloaded."
+  reload: "<green>elytra trims config reloaded."

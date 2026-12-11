@@ -32,7 +32,7 @@ public class ElytraTrimsCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("§eElytraTrims §7v" + plugin.getPluginMeta().getVersion());
+            sender.sendMessage("§eelytra trims §7v" + plugin.getPluginMeta().getVersion());
             sender.sendMessage("§7Usage: /" + label + " <reload|apply|remove|clear>");
             return true;
         }

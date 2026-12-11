@@ -36,6 +36,6 @@ tasks {
     }
 
     jar {
-        archiveBaseName.set("ElytraTrims")
+        archiveBaseName.set("elytratrims-paper")
     }
 }

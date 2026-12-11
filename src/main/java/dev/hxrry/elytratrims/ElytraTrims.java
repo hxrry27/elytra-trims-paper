@@ -15,6 +15,7 @@ import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.SmithingTransformRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
 import java.util.List;
 
 public final class ElytraTrims extends JavaPlugin {
@@ -24,6 +25,12 @@ public final class ElytraTrims extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        // the plugin was called ElytraTrims before 1.2.1
+        File old = new File(getDataFolder().getParentFile(), "ElytraTrims");
+        if (old.isDirectory() && !getDataFolder().exists()) {
+            old.renameTo(getDataFolder());
+        }
+
         saveDefaultConfig();
         settings = new Settings(this);
 
@@ -45,7 +52,7 @@ public final class ElytraTrims extends JavaPlugin {
 
         registerCommand();
 
-        getLogger().info("ElytraTrims enabled.");
+        getLogger().info("elytra trims enabled.");
     }
 
     @Override
@@ -53,16 +60,16 @@ public final class ElytraTrims extends JavaPlugin {
         for (NamespacedKey key : registeredRecipes) {
             getServer().removeRecipe(key);
         }
-        getLogger().info("ElytraTrims disabled.");
+        getLogger().info("elytra trims disabled.");
     }
 
     // datapack shenanigans
     private void checkDatapack() {
         datapackActive = Tag.ITEMS_TRIMMABLE_ARMOR.isTagged(Material.ELYTRA);
         if (!datapackActive) {
-            getLogger().warning("The ElytraTrims datapack is not loaded, so elytra trims and dyeing "
+            getLogger().warning("The elytra trims datapack is not loaded, so elytra trims and dyeing "
                     + "will not work. If it was turned off, re-enable it with: "
-                    + "/datapack enable \"file/elytratrims\"");
+                    + "/datapack enable \"elytratrims/elytratrims\"");
         }
     }
 
@@ -169,7 +176,7 @@ public final class ElytraTrims extends JavaPlugin {
 
     private void registerCommand() {
         ElytraTrimsCommand handler = new ElytraTrimsCommand(this);
-        Command command = new Command("elytratrims", "ElytraTrims admin commands", "/elytratrims", List.of("et")) {
+        Command command = new Command("elytratrims", "elytra trims admin commands", "/elytratrims", List.of("et")) {
             @Override
             public boolean execute(CommandSender sender, String label, String[] args) {
                 return handler.onCommand(sender, this, label, args);

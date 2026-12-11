@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "ElytraTrims - elytra decoration data",
+    "description": "elytra trims - elytra decoration data",
     "min_format": ${data_format},
     "max_format": ${data_format}
   }

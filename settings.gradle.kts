@@ -15,4 +15,4 @@ stonecutter {
     create(rootProject, file("versions.json"))
 }
 
-rootProject.name = "ElytraTrims"
+rootProject.name = "elytra-trims-paper"

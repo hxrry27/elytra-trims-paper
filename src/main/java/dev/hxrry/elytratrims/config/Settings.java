@@ -86,7 +86,7 @@ public class Settings {
         notElytraMessage = MM.deserialize(config.getString("messages.not-elytra",
                 "<red>You must be holding an elytra."));
         reloadMessage = MM.deserialize(config.getString("messages.reload",
-                "<green>ElytraTrims config reloaded."));
+                "<green>elytra trims config reloaded."));
     }
 
     private Material parseMaterial(ElytraTrims plugin, Effect effect, String name, Material fallback) {
